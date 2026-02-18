@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up - JITS</title>
+  <link rel="icon" type="image/png" href="hostlogo.png" />
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+   #roleLabel {
+  font-family:  serif;
+}
+
+    body {
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      position: relative;
+      height: 100vh;
+    }
+
+    /* Particle background */
+    #particles-js {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: #0f2027; /* dark blue-black */
+    }
+
+    /* Logo */
+    .logo {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .logo img {
+      width: 100%;
+      max-width: 450px;
+      height: auto;
+    }
+
+    /* Signup box */
+    .signup-box {
+      background: rgba(172, 208, 239, 0.95);
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      width: 90%;
+      max-width: 550px;
+      position: relative;
+      z-index: 1;
+      margin: 20px auto;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .role-select {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      gap: 10px;
+    }
+
+    .role-select button {
+      padding: 12px 8px;
+      border: none;
+      flex: 1;
+      border-radius: 6px;
+      background: #ccc;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-size: 14px;
+    }
+
+    .role-select .active {
+      background: #572fc5;
+      color: white;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+      transition: border-color 0.3s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #572fc5;
+      box-shadow: 0 0 5px rgba(87, 47, 197, 0.3);
+    }
+
+    button[type="submit"] {
+      background: #282ea7;
+      color: white;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button[type="submit"]:hover {
+      background: #1e237e;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      body {
+        overflow-y: auto;
+        height: auto;
+        min-height: 100vh;
+      }
+
+      .signup-box {
+        position: relative;
+        top: auto;
+        transform: none;
+        margin: 20px auto;
+        width: 95%;
+        max-width: 500px;
+      }
+
+      .logo img {
+        max-width: 350px;
+      }
+
+      .role-select {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .role-select button {
+        padding: 10px;
+        font-size: 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .signup-box {
+        padding: 20px;
+        border-radius: 8px;
+        width: 95%;
+        margin: 15px auto;
+      }
+
+      .logo {
+        margin-bottom: 15px;
+      }
+
+      .logo img {
+        max-width: 280px;
+      }
+
+      .role-select {
+        margin-bottom: 15px;
+      }
+
+      .role-select button {
+        padding: 8px;
+        font-size: 14px;
+      }
+
+      input {
+        padding: 10px;
+        font-size: 16px;
+        margin-bottom: 12px;
+      }
+
+      button[type="submit"] {
+        padding: 10px;
+        font-size: 16px;
+      }
+
+      #roleLabel {
+        font-size: 16px;
+        margin-bottom: 10px;
+      }
+    }
+
+    @media (max-width: 320px) {
+      .signup-box {
+        padding: 15px;
+        margin: 10px auto;
+      }
+
+      .logo img {
+        max-width: 250px;
+      }
+
+      .role-select button {
+        padding: 6px;
+        font-size: 12px;
+      }
+
+      input {
+        padding: 8px;
+        font-size: 14px;
+      }
+
+      button[type="submit"] {
+        padding: 8px;
+        font-size: 14px;
+      }
+
+      #roleLabel {
+        font-size: 14px;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .signup-box {
+        max-width: 600px;
+        padding: 40px;
+      }
+
+      .logo img {
+        max-width: 500px;
+      }
+
+      .role-select button {
+        padding: 15px 10px;
+        font-size: 16px;
+      }
+    }
+
+    /* Landscape orientation adjustments */
+    @media (max-height: 600px) and (orientation: landscape) {
+      body {
+        overflow-y: auto;
+        height: auto;
+      }
+
+      .signup-box {
+        position: relative;
+        top: auto;
+        transform: none;
+        margin: 10px auto;
+        padding: 20px;
+      }
+
+      .logo {
+        margin-bottom: 10px;
+      }
+
+      .logo img {
+        max-width: 200px;
+      }
+    }
+
+    /* Floating 27 Years Logo Animation */
+    .floating-logo {
+      position: fixed;
+      top: 10vh;
+      right: 5vw;
+      width: 120px;
+      z-index: 1001;
+      animation: floatUpDown 3s ease-in-out infinite;
+      pointer-events: none;
+      opacity: 0.92;
+    }
+    @keyframes floatUpDown {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-40px); }
+      100% { transform: translateY(0); }
+    }
+
+    .otp-section {
+      margin-bottom: 15px;
+    }
+    .otp-label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+      font-size: 16px;
+      letter-spacing: 1px;
+    }
+    .otp-inputs {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+    }
+    .otp-box {
+      width: 40px;
+      height: 40px;
+      font-size: 24px;
+      text-align: center;
+      border: none;
+      border-bottom: 3px solid #000;
+      background: transparent;
+      outline: none;
+      transition: border-color 0.2s;
+      color: #000;
+    }
+    .otp-box:focus {
+      border-bottom: 3px solid #572fc5;
+      background: #f7f7ff;
+    }
+    
+    /* Password masking feature */
+    .otp-box {
+      position: relative;
+    }
+  </style>
+</head>
+<!-- All your existing scripts -->
+<script>
+  // ... signup and chatbot code ...
+</script>
+
+
+</body>
+</html>
+
+<body>
+
+  <!-- Particle.js Background -->
+  <div id="particles-js"></div>
+
+  <!-- Floating 27 Years Logo -->
+  <img src="27-years-logo.png" alt="27 Years Logo" class="floating-logo" />
+
+  <!-- Sign-up box -->
+  <div class="signup-box">
+    <div class="logo">
+      <img src="jits_logo1.png" alt="JITS Logo" />
+    </div>
+
+    <div class="role-select">
+      <button id="teacherBtn" class="active" onclick="switchRole('Teacher')">Teacher</button>
+      <button id="hodBtn" onclick="switchRole('HOD')">HOD</button>
+    </div>
+
+    <h3 id="roleLabel">Sign Up as Teacher</h3>
+    <br>
+    <form onsubmit="handleSignup(event)">
+      <input type="text" id="name" placeholder="Full Name" required />
+      <input type="ID" id="email" placeholder="Id" required />
+      <div class="otp-section">
+        <label for="otp1" class="otp-label">Password</label>
+        <div class="otp-inputs">
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-box" id="otp1" required>
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-box" id="otp2" required>
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-box" id="otp3" required>
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-box" id="otp4" required>
+          <input type="hidden" id="password" name="password" />
+        </div>
+      </div>
+      <button type="submit">Sign Up</button>
+    </form>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    let currentRole = "Teacher";
+
+    function switchRole(role) {
+      currentRole = role;
+      document.getElementById("roleLabel").textContent = `Sign Up as ${role}`;
+      document.getElementById("teacherBtn").classList.toggle("active", role === "Teacher");
+      document.getElementById("hodBtn").classList.toggle("active", role === "HOD");
+    }
+
+    function handleSignup(e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      const users = JSON.parse(localStorage.getItem("users") || "[]");
+      users.push({ role: currentRole, name, email, password });
+      localStorage.setItem("users", JSON.stringify(users));
+
+      alert("Sign up successful! Redirecting to login page...");
+      window.location.href = "Login.html";
+    }
+
+    // OTP input auto-focus and combine with asterisk masking
+    const otpInputs = document.querySelectorAll('.otp-box');
+    otpInputs.forEach((input, idx) => {
+      let originalValue = '';
+      
+      input.addEventListener('input', (e) => {
+        input.value = input.value.replace(/[^0-9]/g, '');
+        
+        if (input.value.length === 1) {
+          originalValue = input.value;
+          input.value = '*';
+          input.dataset.originalValue = originalValue;
+        }
+        
+        if (input.value.length === 1 && idx < otpInputs.length - 1) {
+          otpInputs[idx + 1].focus();
+        }
+        document.getElementById('password').value = Array.from(otpInputs).map(i => {
+          // Get the original value for password combination
+          return i.dataset.originalValue || '';
+        }).join('');
+      });
+      
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace') {
+          if (input.value === '' && idx > 0) {
+            // If current input is empty, go to previous input
+            otpInputs[idx - 1].focus();
+            // Clear the previous input
+            otpInputs[idx - 1].value = '';
+            otpInputs[idx - 1].dataset.originalValue = '';
+            originalValue = '';
+          } else if (input.value !== '') {
+            // If current input has value, clear it first
+            input.value = '';
+            input.dataset.originalValue = '';
+            originalValue = '';
+            e.preventDefault();
+          }
+        }
+      });
+      
+      // Show the original digit when focused (for editing)
+      input.addEventListener('focus', () => {
+        if (originalValue) {
+          input.value = originalValue;
+        }
+      });
+      
+      // Show asterisk when blurred (if it has a value)
+      input.addEventListener('blur', () => {
+        if (originalValue) {
+          input.value = '*';
+        }
+      });
+    });
+  </script>
+
+  <!-- Particle.js configuration -->
+  <script>
+    particlesJS("particles-js", {
+      particles: {
+        number: { value: 80 },
+        color: { value: "#ffffff" },
+        shape: { type: "circle" },
+        opacity: { value: 0.5 },
+        size: { value: 3 },
+        line_linked: {
+          enable: true,
+          distance: 150,
+          color: "#ffffff",
+          opacity: 0.4,
+          width: 1
+        },
+        move: {
+          enable: true,
+          speed: 2,
+          direction: "none",
+          out_mode: "bounce"
+        }
+      },
+      interactivity: {
+        events: {
+          onhover: { enable: true, mode: "grab" },
+          onclick: { enable: true, mode: "push" }
+        },
+        modes: {
+          grab: { distance: 200, line_linked: { opacity: 0.5 } },
+          push: { particles_nb: 4 }
+        }
+      },
+      retina_detect: true
+    });
+  </script>
+
+  <!-- Chatbot Integration -->
+  <script src="chatbot.js"></script>
+
+</body>
+</html>

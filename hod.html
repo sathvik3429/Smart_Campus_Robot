@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HOD Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef1f6;
+      margin: 0;
+      padding: 0;
+    }
+
+    .header {
+      background-color: #2d89ef;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      margin-bottom: 5px;
+    }
+
+    .header p {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 30px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .record {
+      margin-bottom: 30px;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 15px;
+    }
+
+    .record:last-child {
+      border-bottom: none;
+    }
+
+    .record h3 {
+      margin: 0 0 10px;
+      color: #2d89ef;
+      font-size: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+      word-break: break-word;
+    }
+
+    th {
+      background-color: #f5f5f5;
+      font-weight: bold;
+    }
+
+    .no-data {
+      color: red;
+      text-align: center;
+      margin-top: 50px;
+      font-size: 18px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .header {
+        padding: 15px 0;
+      }
+
+      .header h1 {
+        font-size: 24px;
+      }
+
+      .header p {
+        font-size: 14px;
+      }
+
+      .container {
+        margin: 20px 15px;
+        padding: 20px;
+        border-radius: 8px;
+      }
+
+      .record h3 {
+        font-size: 16px;
+      }
+
+      table {
+        font-size: 12px;
+      }
+
+      th, td {
+        padding: 8px 6px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header {
+        padding: 10px 0;
+      }
+
+      .header h1 {
+        font-size: 20px;
+      }
+
+      .header p {
+        font-size: 12px;
+      }
+
+      .container {
+        margin: 15px 10px;
+        padding: 15px;
+      }
+
+      .record {
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+      }
+
+      .record h3 {
+        font-size: 14px;
+      }
+
+      /* Make table responsive on mobile */
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        font-size: 11px;
+      }
+
+      th, td {
+        padding: 6px 4px;
+        min-width: 80px;
+      }
+
+      .no-data {
+        font-size: 16px;
+        margin-top: 30px;
+      }
+    }
+
+    @media (max-width: 320px) {
+      .header h1 {
+        font-size: 18px;
+      }
+
+      .container {
+        padding: 10px;
+      }
+
+      .record h3 {
+        font-size: 13px;
+      }
+
+      table {
+        font-size: 10px;
+      }
+
+      th, td {
+        padding: 4px 2px;
+        min-width: 60px;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .container {
+        max-width: 1400px;
+      }
+
+      table {
+        font-size: 15px;
+      }
+
+      th, td {
+        padding: 12px;
+      }
+    }
+
+    /* Print styles */
+    @media print {
+      .header {
+        background-color: #2d89ef !important;
+        -webkit-print-color-adjust: exact;
+        color-adjust: exact;
+      }
+
+      .container {
+        box-shadow: none;
+        border: 1px solid #ccc;
+      }
+
+      table {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>HOD Dashboard</h1>
+    <p>View Submitted Attendance</p>
+  </div>
+
+  <div class="container" id="attendanceContainer">
+    <!-- Attendance records will appear here -->
+  </div>
+
+  <script>
+    function loadAttendance() {
+      const data = JSON.parse(localStorage.getItem("attendanceRecords") || "[]");
+      const container = document.getElementById("attendanceContainer");
+
+      if (data.length === 0) {
+        container.innerHTML = `<p class="no-data">No attendance records available.</p>`;
+        return;
+      }
+
+      data.forEach((record, index) => {
+        const div = document.createElement("div");
+        div.className = "record";
+        div.innerHTML = `
+          <h3>${record.section} - ${record.dateTime}</h3>
+          <table>
+            <tr>
+              <th>Student Name</th>
+              <th>Status</th>
+            </tr>
+            ${record.attendance.map(entry => `
+              <tr>
+                <td>${entry.name}</td>
+                <td>${entry.status}</td>
+              </tr>
+            `).join("")}
+          </table>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    loadAttendance();
+  </script>
+
+  <!-- Chatbot Integration -->
+  <script src="chatbot.js"></script>
+
+</body>
+</html>

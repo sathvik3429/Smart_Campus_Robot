@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .login-box {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #333;
+      font-size: 24px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+      transition: border-color 0.3s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #28a745;
+      box-shadow: 0 0 5px rgba(40, 167, 69, 0.3);
+    }
+
+    /* OTP Password Input Styles */
+    .otp-section {
+      margin-bottom: 15px;
+    }
+    .otp-label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+      font-size: 16px;
+      letter-spacing: 1px;
+    }
+    .otp-inputs {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+    }
+    .otp-box {
+      width: 40px;
+      height: 40px;
+      font-size: 24px;
+      text-align: center;
+      border: none;
+      border-bottom: 3px solid #000;
+      background: transparent;
+      outline: none;
+      transition: border-color 0.2s;
+      color: #000;
+    }
+    .otp-box:focus {
+      border-bottom: 3px solid #28a745;
+      background: #f7f7ff;
+    }
+    
+    /* Password masking feature */
+    .otp-box {
+      position: relative;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #28a745;
+      color: white;
+      border: none;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background: #218838;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 480px) {
+      body {
+        padding: 10px;
+      }
+
+      .login-box {
+        padding: 20px;
+        border-radius: 8px;
+      }
+
+      h2 {
+        font-size: 20px;
+        margin-bottom: 20px;
+      }
+
+      input {
+        padding: 10px;
+        font-size: 16px;
+      }
+
+      button {
+        padding: 10px;
+        font-size: 16px;
+      }
+    }
+
+    @media (max-width: 320px) {
+      .login-box {
+        padding: 15px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .login-box {
+        max-width: 450px;
+        padding: 40px;
+      }
+
+      h2 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>Login</h2>
+    <form onsubmit="handleLogin(event)">
+      <input type="ID" id="email" placeholder="Id" required />
+      <div class="otp-section">
+        <label for="otp1" class="otp-label">Password</label>
+        <div class="otp-inputs">
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-box" id="otp1" required>
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-box" id="otp2" required>
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-box" id="otp3" required>
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-box" id="otp4" required>
+          <input type="hidden" id="password" name="password" />
+        </div>
+      </div>
+      <button type="submit">Login</button>
+    </form>
+  </div>
+
+  <script>
+    function handleLogin(e) {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      const users = JSON.parse(localStorage.getItem("users") || "[]");
+
+      const user = users.find(u => u.email === email && u.password === password);
+
+      if (!user) {
+        alert("Invalid email or password");
+        return;
+      }
+
+      localStorage.setItem("loggedInUser", JSON.stringify(user));
+
+      // Redirect based on role
+      switch (user.role) {
+        case "Teacher":
+          window.location.href = "dashboard_teacher.html";
+          break;
+        case "HOD":
+          window.location.href = "hod.html";
+          break;
+        default:
+          alert("Role not recognized. Only Teacher and HOD roles are supported.");
+      }
+    }
+
+    // OTP input auto-focus and combine with asterisk masking
+    const otpInputs = document.querySelectorAll('.otp-box');
+    otpInputs.forEach((input, idx) => {
+      let originalValue = '';
+      
+      input.addEventListener('input', (e) => {
+        input.value = input.value.replace(/[^0-9]/g, '');
+        
+        if (input.value.length === 1) {
+          originalValue = input.value;
+          input.value = '*';
+          input.dataset.originalValue = originalValue;
+        }
+        
+        if (input.value.length === 1 && idx < otpInputs.length - 1) {
+          otpInputs[idx + 1].focus();
+        }
+        document.getElementById('password').value = Array.from(otpInputs).map(i => {
+          // Get the original value for password combination
+          return i.dataset.originalValue || '';
+        }).join('');
+      });
+      
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace') {
+          if (input.value === '' && idx > 0) {
+            // If current input is empty, go to previous input
+            otpInputs[idx - 1].focus();
+            // Clear the previous input
+            otpInputs[idx - 1].value = '';
+            otpInputs[idx - 1].dataset.originalValue = '';
+            originalValue = '';
+          } else if (input.value !== '') {
+            // If current input has value, clear it first
+            input.value = '';
+            input.dataset.originalValue = '';
+            originalValue = '';
+            e.preventDefault();
+          }
+        }
+      });
+      
+      // Show the original digit when focused (for editing)
+      input.addEventListener('focus', () => {
+        if (originalValue) {
+          input.value = originalValue;
+        }
+      });
+      
+      // Show asterisk when blurred (if it has a value)
+      input.addEventListener('blur', () => {
+        if (originalValue) {
+          input.value = '*';
+        }
+      });
+    });
+  </script>
+
+  <!-- Chatbot Integration -->
+  <script src="chatbot.js"></script>
+
+</body>
+</html>

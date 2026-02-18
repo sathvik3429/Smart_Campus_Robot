@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f2f6fc;
+    }
+
+    .header {
+      background-color: #2d89ef;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .header-left img {
+      height: 80px;
+      width: auto;
+      max-width: 100%;
+    }
+
+    .header-left h1 {
+      margin: 0;
+      font-size: 24px;
+      text-align: center;
+    }
+
+    .header-right {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    #dateTime {
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .logout-btn {
+      padding: 8px 16px;
+      background-color: #da1818;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background-color 0.3s;
+    }
+
+    .logout-btn:hover {
+      background-color: #de0303;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-top: 0;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      background-color: white;
+    }
+
+    .student-list {
+      margin-top: 25px;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .student {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+      gap: 15px;
+    }
+
+    .student span {
+      flex: 1;
+      font-size: 14px;
+      word-break: break-word;
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 50px;
+      height: 25px;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      background-color: #ccc;
+      border-radius: 25px;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      transition: .4s;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 2.5px;
+      background-color: white;
+      border-radius: 50%;
+      transition: .4s;
+    }
+
+    input:checked + .slider {
+      background-color: #2d89ef;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(24px);
+    }
+
+    .submit-btn {
+      margin-top: 30px;
+      padding: 12px;
+      background-color: #2d89ef;
+      color: white;
+      border: none;
+      width: 100%;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .submit-btn:hover {
+      background-color: #1b6fc2;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .header {
+        padding: 15px;
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .header-left {
+        justify-content: center;
+      }
+
+      .header-left h1 {
+        font-size: 20px;
+      }
+
+      .header-left img {
+        height: 60px;
+      }
+
+      .header-right {
+        text-align: center;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .container {
+        margin: 20px 15px;
+        padding: 20px;
+        border-radius: 8px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      .student {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 15px 0;
+      }
+
+      .student span {
+        font-size: 13px;
+      }
+
+      .toggle-switch {
+        align-self: flex-end;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header {
+        padding: 10px;
+      }
+
+      .header-left h1 {
+        font-size: 18px;
+      }
+
+      .header-left img {
+        height: 50px;
+      }
+
+      .container {
+        margin: 15px 10px;
+        padding: 15px;
+      }
+
+      h2 {
+        font-size: 16px;
+      }
+
+      select {
+        padding: 10px;
+        font-size: 14px;
+      }
+
+      .student-list {
+        max-height: 300px;
+      }
+
+      .student span {
+        font-size: 12px;
+      }
+
+      .submit-btn {
+        padding: 10px;
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 320px) {
+      .header-left h1 {
+        font-size: 16px;
+      }
+
+      .container {
+        padding: 10px;
+      }
+
+      .student span {
+        font-size: 11px;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .container {
+        max-width: 1000px;
+      }
+
+      .student-list {
+        max-height: 500px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-left">
+      <h1>Teacher Dashboard</h1>
+    </div>
+    <div class="header-right">
+      <p id="dateTime"></p>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <h2>Select Class</h2>
+    <select id="sectionSelect" onchange="renderStudents()">
+      <option value="">-- Select Section --</option>
+      <option value="A Sec">CSE A</option>
+      <option value="B Sec">CSE B</option>
+      <option value="C Sec">CSE C</option>
+    </select>
+
+    <div class="student-list" id="studentList"></div>
+
+    <button class="submit-btn" onclick="submitAttendance()">Submit Attendance</button>
+  </div>
+
+  <script>
+    const classStudents = {
+      "A Sec": [
+        "22271A0501 - M.Abhinay", "22271A0502 - Adeeba", "22271A0503 - Afzal", "22271A0504 - Akhil",
+        "22271A0505 - A.Akhila", "22271A0506 - K.Akhila", "22271A0507 - Amaan", "22271A0508 - Anuja",
+        "22271A0509 - Zayyan", "22271A0510 - Chandu", "22271A0511 - Deepika", "22271A0512 - Divya",
+        "22271A0513 - Saba", "22271A0514 - Harthi", "22271A0515 - Jyothi", "22271A0516 - Srija",
+        "22271A0517 - Mahaveen", "22271A0518 - Maheen", "22271A0519 - Manideep", "22271A0520 - Manogna",
+        "22271A0521 - Mayuri", "22271A0522 - Meghana", "22271A0523 - Mercy", "22271A0524 - Palash",
+        "22271A0525 - Parsharam", "22271A0526 - Poojitha", "22271A0527 - Pranavi", "22271A0528 - A.Prashanth",
+        "22271A0529 - B.Prashanth", "22271A0530 - Qadeer", "22271A0531 - Rajya Laxmi", "22271A0532 - Rakesh",
+        "22271A0533 - Sadhvi", "22271A0534 - Chaithanya", "22271A0535 - Shashank", "22271A0536 - Sai Srija",
+        "22271A0538 - Sangeetha", "22271A0539 - Sanjana", "22271A0540 - Sanjitha", "22271A0541 - R.Sathvik",
+        "22271A0542 - K.Shivani", "22271A0543 - Adil", "22271A0544 - S.Sranavi", "22271A0545 - V.Sravani",
+        "22271A0546 - Sidra", "22271A0547 - Siri", "22271A0549 - Spandana", "22271A0550 - SriCharan",
+        "22271A0551 - SriHarshini", "22271A0552 - Srija", "22271A0553 - Srujitha", "22271A0554 - Sumalatha",
+        "22271A0555 - Sushma", "22271A0556 - Umar", "22271A0557 - Vinitha", "22271A0558 - Vignesh",
+        "22271A0559 - Vinay", "22271A0560 - Vishnu", "23275A0501 - Vijay", "23275A0502 - Anusha",
+        "23275A0503 - Zuberia", "23275A0504 - Madhav", "23275A0505 - N.Praveen", "23275A0506 - Nikitha",
+        "23275A0507 - Feroz", "23275A0508 - Ganesh", "23275A0509 - Kalyani", "23275A0518 - Vakya"
+      ]
+    };
+
+    function updateTime() {
+      document.getElementById("dateTime").textContent = new Date().toLocaleString();
+    }
+    setInterval(updateTime, 1000);
+    updateTime();
+
+    function renderStudents() {
+      const section = document.getElementById("sectionSelect").value;
+      const studentListDiv = document.getElementById("studentList");
+      studentListDiv.innerHTML = "";
+
+      if (!section || !classStudents[section]) return;
+
+      classStudents[section].forEach((student, index) => {
+        const div = document.createElement("div");
+        div.className = "student";
+        div.innerHTML = `
+          <span>${student}</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="student-${index}" checked />
+            <span class="slider"></span>
+          </label>
+        `;
+        studentListDiv.appendChild(div);
+      });
+    }
+
+    function submitAttendance() {
+      const section = document.getElementById("sectionSelect").value;
+      if (!section) {
+        alert("Please select a class section.");
+        return;
+      }
+
+      const attendance = {
+        section,
+        dateTime: new Date().toLocaleString(),
+        attendance: []
+      };
+
+      let presentCount = 0;
+      let absentCount = 0;
+
+      classStudents[section].forEach((student, index) => {
+        const isPresent = document.getElementById(`student-${index}`).checked;
+        const status = isPresent ? "Present" : "Absent";
+        if (isPresent) presentCount++;
+        else absentCount++;
+        attendance.attendance.push({ name: student, status });
+      });
+
+      const all = JSON.parse(localStorage.getItem("attendanceRecords") || "[]");
+      all.push(attendance);
+      localStorage.setItem("attendanceRecords", JSON.stringify(all));
+
+      alert(`✅ Attendance submitted successfully!\n\n✅ Present: ${presentCount}\n❌ Absent: ${absentCount}`);
+    }
+
+    function logout() {
+      window.location.href = "index.html";
+    }
+  </script>
+
+  <!-- Chatbot Integration -->
+  <script src="chatbot.js"></script>
+
+</body>
+</html>
